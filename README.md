@@ -1,44 +1,86 @@
-Longest Valid Parentheses
+# Longest Valid Parentheses
 
-Problem Statement
+## Problem Statement
 
-Given a string containing only opening and closing parentheses, find the length of the longest valid parentheses substring.
+Given a string containing only opening `(` and closing `)`
+parentheses, find the length of the longest valid
+(well-formed) parentheses substring.
 
-Approach
+## Constraints
 
-The solution uses a stack to store character indices and identify valid parentheses substrings efficiently.
+- 0 <= s.length <= 3 * 10^4
+- s[i] is either '(' or ')'.
 
-* Initialize the stack with -1 as the base index.
-* Push the index of every opening parenthesis.
-* Pop the stack for every closing parenthesis.
-* Calculate and update the maximum valid substring length.
+## Approach
 
-Examples
+The solution uses a stack to store character indices
+and identify valid parentheses substrings efficiently.
 
-Input	Output
-(()	2
-)()())	4
-Empty string	0
+- Initialize the stack with `-1` as the base index.
+- Push the index of every opening parenthesis.
+- Pop the stack for every closing parenthesis.
+- If the stack becomes empty, push the current index.
+- Otherwise, calculate and update the maximum valid
+  substring length.
+- Return the maximum length.
 
-Complexity Analysis
+## Examples
 
-* Time Complexity: O(n)
-* Space Complexity: O(n)
+| Input | Output |
+|-------|--------|
+| `"(()"` | 2 |
+| `")()())"` | 4 |
+| `""` | 0 |
+| `"()()"` | 4 |
+| `"((()))"` | 6 |
 
-Technology Used
+## Complexity Analysis
 
-Java, Stack, Data Structures and Algorithms.
+- **Time Complexity:** O(n)
+- **Space Complexity:** O(n)
 
-How to Run
+## Technologies Used
 
-Compile:
+- Java
+- Stack
+- Data Structures and Algorithms
+
+## Repository Structure
+
+```text
+longest-valid-parentheses/
+├── LongestValidParentheses.java
+└── README.md
+```
+
+## How to Run
+
+### 1. Compile the program
+
+```bash
 javac LongestValidParentheses.java
+```
 
-Execute:
+### 2. Execute the program
+
+```bash
 java LongestValidParentheses
+```
+
+### 3. Enter the input
+
+```text
+)()())
+```
+
+### 4. Expected output
+
+```text
+4
+```
 
 Enter the parentheses string without quotation marks.
 
-Author
+## Author
 
-Shreya Gupta
+**Shreya Gupta**
